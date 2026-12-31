@@ -1,11 +1,10 @@
- 
 <img src="Libre-4o.svg" height="160px" alt="Libre-4o Logo">
 
 # Libre-4o: Democratizing GPT-4o Access
 
-**An open-weight, community-driven alternative to GPT-4o, built using existing open-source AI technologies.**
+**An open-weight, community-driven alternative to GPT-4o, built by bridging existing open-source AI models.**
 
-Libre-4o is an ambitious project to create a free, open-weight multimodal AI model inspired by OpenAI's GPT-4o. By combining existing specialized models into a shared architecture, we aim to make powerful multimodal AI more accessible, transparent, and customizable.
+Libre-4o is an ambitious project to create a free, open-weight multimodal AI model inspired by OpenAI's GPT-4o. By connecting existing specialized models into a shared architecture via lightweight adapters, we aim to make powerful multimodal AI more accessible, transparent, and customizable.
 
 Our goal is simple: **Bring GPT-4o-like capabilities to the open-source community.**
 
@@ -24,24 +23,24 @@ We believe that advanced multimodal AI should be more accessible to everyone, no
 
 ## The Solution
 
-**We are NOT training a large language model from scratch.**
+**We are NOT training a foundation model or building massive multimodal datasets from scratch.**
 
-Training a foundation model from the ground up requires enormous computational resources, funding, and datasets. Instead, Libre-4o aims to build upon existing open-weight and open-source AI technologies.
+Training a multimodal model from the ground up requires enormous computational resources, funding, and data collection pipelines. Instead, Libre-4o assembles existing open-weight models and curates established open datasets to connect them.
 
-Our approach is to combine specialized pretrained models into a unified multimodal architecture, using trainable projection and fusion layers to connect their representations.
+Our approach bridges specialized pretrained encoders (`CLIP` and `Whisper`) to a reasoning language backbone (`GPT-OSS`) using lightweight, trainable projection and fusion layers.
 
 ### Core Components
 
 | Component | Role | Repository |
 |---|---|---|
-| **GPT-OSS** | Base language model and reasoning backbone | [openai/gpt-oss](https://github.com/openai/gpt-oss) |
-| **CLIP** | Vision encoder for image understanding | [openai/CLIP](https://github.com/openai/CLIP) |
-| **Whisper** | Audio encoder for speech understanding | [openai/whisper](https://github.com/openai/whisper) |
-| **Tiktoken** | Supporting tokenization utilities | [openai/tiktoken](https://github.com/openai/tiktoken) |
+| **GPT-OSS** | Base language model and reasoning backbone | [openai/gpt-oss](https://github.com) |
+| **CLIP** | Vision encoder for image understanding | [openai/CLIP](https://github.com) |
+| **Whisper** | Audio encoder for speech understanding | [openai/whisper](https://github.com) |
+| **Tiktoken** | Supporting tokenization utilities | [openai/tiktoken](https://github.com) |
 
-Rather than simply converting images into captions or speech into transcripts, we want Libre-4o to process visual and audio representations directly through its shared language-model backbone.
+Rather than simply converting images into captions or speech into transcripts, Libre-4o processes visual and audio representations directly through its shared language-model backbone.
 
-This requires training multimodal adapters and fine-tuning the combined architecture.
+This approach avoids expensive pretraining—we only need to train the multimodal adapter layers and perform targeted fine-tuning using existing open-source datasets.
 
 ## Our Roadmap
 
@@ -53,17 +52,17 @@ This requires training multimodal adapters and fine-tuning the combined architec
 - [ ] Implement trainable vision and audio projection layers.
 - [ ] Develop a shared multimodal input interface.
 
-### Phase 2: Multimodal Training
+### Phase 2: Multimodal Alignment & Training
 
-- [ ] Train projection layers to align image and audio representations with GPT-OSS.
+- [ ] Curate existing open-source image-text and audio-text datasets for alignment.
+- [ ] Train projection layers to map image and audio representations into GPT-OSS's embedding space.
 - [ ] Develop multimodal fusion mechanisms.
-- [ ] Train using image-text and audio-text datasets.
-- [ ] Fine-tune selected language-model layers for multimodal understanding.
-- [ ] Evaluate image understanding, speech comprehension, and cross-modal reasoning.
+- [ ] Fine-tune selected language-model layers for cross-modal reasoning.
+- [ ] Evaluate image understanding, speech comprehension, and multimodal performance.
 
 ### Phase 3: Human-Like Conversation
 
-- [ ] Build a high-quality conversational dataset using appropriately licensed and voluntarily donated data.
+- [ ] Curate existing conversational datasets alongside targeted, voluntarily donated dialogue data.
 - [ ] Fine-tune Libre-4o for natural, engaging, human-like dialogue.
 - [ ] Optimize for direct responses rather than lengthy reasoning traces.
 - [ ] Improve conversational consistency, emotional awareness, and contextual understanding.
@@ -73,8 +72,8 @@ This requires training multimodal adapters and fine-tuning the combined architec
 
 - [ ] Evaluate model quality, reliability, and performance.
 - [ ] Publish reproducible inference and training instructions.
-- [ ] Release trained weights where redistribution rights permit.
-- [ ] Document model limitations, datasets, and training methods.
+- [ ] Release trained adapter and model weights where redistribution rights permit.
+- [ ] Document model limitations, curated datasets, and training methods.
 - [ ] Make Libre-4o accessible to the open-source community.
 
 ## How You Can Help
@@ -83,17 +82,15 @@ This requires training multimodal adapters and fine-tuning the combined architec
 
 ### Donate Compute
 
-Training multimodal projection layers and fine-tuning large language models requires substantial GPU resources.
+While we avoid training from scratch, training multimodal projection layers and fine-tuning large language models still requires dedicated GPU resources.
 
 We are looking for contributors willing to provide GPU compute, cloud training credits, or access to suitable training infrastructure.
 
-### Contribute Training Data
+### Contribute & Curate Training Data
 
-We want Libre-4o to feel natural, conversational, and human-like.
+While we primarily rely on existing open-source datasets for multimodal alignment, targeted high-quality data helps Libre-4o feel natural, conversational, and human-like.
 
-To achieve this, we need high-quality conversational and multimodal training examples.
-
-We welcome contributions of appropriately licensed or original datasets, including:
+We welcome help curating existing open datasets as well as contributions of appropriately licensed or original examples, including:
 
 - Natural, multi-turn conversations.
 - Human-written dialogue and responses.
@@ -110,8 +107,8 @@ A formal data contribution and consent process will be established before accept
 We welcome developers, machine learning researchers, and open-source enthusiasts interested in:
 
 - PyTorch and model architecture development.
-- Multimodal training and representation alignment.
-- Dataset preparation and evaluation.
+- Multimodal adapter training and representation alignment.
+- Open dataset curation, filtering, and evaluation.
 - Training optimization and efficient inference.
 - Documentation, testing, and reproducibility.
 
